@@ -41,7 +41,13 @@
   .blue{--c:var(--blue);--t:var(--blue-t)} .orange{--c:var(--orange);--t:var(--orange-t)}
   .purple{--c:var(--purple);--t:var(--purple-t)} .teal{--c:var(--teal);--t:var(--teal-t)}
   .chip{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;color:var(--c);background:var(--t);padding:3px 9px;border-radius:999px}
-  .meta .chip{margin-top:0}
+  .meta .chip{margin-top:0;white-space:nowrap}
+  @media (min-width:1024px) and (max-width:1439.98px){
+    .c3 .meta{gap:0}
+    .c3 .meta .chip{position:absolute;left:var(--pad,20px);bottom:14px}
+    .c3{padding-bottom:44px}
+  }
+  @media (min-width:1024px) and (max-width:1279.98px){ .c3{--pad:14px} }
   .q .chip{border-radius:10px;line-height:1.35;padding:4px 9px}
 
   /* search group */
@@ -64,8 +70,8 @@
 
   /* dashed connectors with labels */
   .conn{display:grid;align-items:center;height:76px}
-  .conn.k1{grid-template-columns:1fr auto auto 1fr;column-gap:10px}
-  .conn.k2{grid-template-columns:1fr auto 1fr;column-gap:10px}
+  .conn.k1{grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);column-gap:10px}
+  .conn.k2{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:10px}
   .conn svg{width:14px;height:76px;overflow:visible}
   .lbl{font-size:12px;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);padding:4px 10px;border-radius:999px;
     box-shadow:0 4px 10px -6px rgba(15,23,42,.25);white-space:nowrap}
@@ -80,7 +86,7 @@
   .k1{grid-area:k1}.k2{grid-area:k2}.f{grid-area:f}.s{grid-area:s}.q{grid-area:q}.p{grid-area:p}
 
   /* ---------- Desktop: 6-column architecture layout ---------- */
-  @media (min-width:1280px){
+  @media (min-width:1024px){
     .diagram{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--g);
       grid-template-areas:
         "c1 c2 c3 c5 c6 c7"
@@ -94,8 +100,29 @@
     .arrow.right::after{left:calc(100% + var(--g) - 15px);top:calc(50% - 5.5px);transform:rotate(45deg)}
   }
 
+
+  /* ---------- Compact horizontal (smaller laptops / browser windows) ---------- */
+  @media (min-width:1024px) and (max-width:1279.98px){
+    :root{--g:22px}
+    .canvas{padding-left:24px;padding-right:24px}
+    .card{padding:14px 14px;border-radius:14px}
+    .ico{width:32px;height:32px;border-radius:10px}
+    .ico svg{width:18px;height:18px}
+    .num{width:24px;height:24px;font-size:12px;box-shadow:0 0 0 3px var(--t)}
+    .top{margin-bottom:10px}
+    .card h3{font-size:15px}
+    .card p,.sub,.stat span{font-size:12px}
+    .stat b{font-size:18px}
+    .group{padding:14px 14px 16px;border-radius:18px}
+    .ghead{font-size:14px}
+    .ghead small{font-size:12px}
+    .sources{gap:12px}
+    .lbl{font-size:11px;padding:3px 8px}
+    .p{margin-top:28px}
+  }
+
   /* ---------- Tablet & phone: vertical flow ---------- */
-  @media (max-width:1279.98px){
+  @media (max-width:1023.98px){
     .diagram{display:flex;flex-direction:column;gap:var(--g);max-width:760px;margin:0 auto}
     .arrow::before,.arrow::after{content:none}
     .c1{order:1}.c2{order:2}.c3{order:3}.k1{order:4}.s{order:5}.f{order:6}
