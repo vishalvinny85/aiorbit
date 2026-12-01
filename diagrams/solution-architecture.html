@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solution Architecture Diagram</title>
+<style>
+  :root{
+    --ink:#0f172a; --muted:#5b6478; --line:#e3e8f0; --wire:#334155;
+    --blue:#2563eb; --blue-t:#eaf1ff;
+    --orange:#f97316; --orange-t:#fff1e6;
+    --purple:#7c3aed; --purple-t:#f1ebff;
+    --teal:#0d9488; --teal-t:#e3f6f3;
+    --g:34px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:#f3f6fb;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .canvas{min-height:100vh;padding:clamp(20px,3vw,40px) clamp(16px,3vw,48px) clamp(28px,4vw,48px);
+    background:radial-gradient(circle at 1px 1px,#d9dfea 1px,transparent 0) 0 0/22px 22px,linear-gradient(180deg,#f8faff 0%,#f2f5fa 100%)}
+  .wrap{max-width:1504px;margin:0 auto}
+
+  /* header */
+  .hdr{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-bottom:clamp(24px,3.5vw,40px)}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;white-space:nowrap;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);padding:7px 14px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(79,70,229,.6)}
+  .title{font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .title span{color:var(--muted);font-weight:500}
+
+  /* cards */
+  .card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;
+    box-shadow:inset 0 4px 0 var(--c),0 1px 2px rgba(15,23,42,.04),0 12px 28px -14px rgba(15,23,42,.18)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .ico{flex:none;width:40px;height:40px;border-radius:12px;background:var(--t);color:var(--c);display:grid;place-items:center}
+  .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;
+    background:var(--c);box-shadow:0 0 0 4px var(--t)}
+  .meta{display:flex;align-items:center;gap:10px}
+  .card h3{font-size:18px;font-weight:750;letter-spacing:-.01em;margin-bottom:6px;line-height:1.25}
+  .card p{font-size:13px;line-height:1.5;color:var(--muted)}
+  .blue{--c:var(--blue);--t:var(--blue-t)} .orange{--c:var(--orange);--t:var(--orange-t)}
+  .purple{--c:var(--purple);--t:var(--purple-t)} .teal{--c:var(--teal);--t:var(--teal-t)}
+  .chip{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;color:var(--c);background:var(--t);padding:3px 9px;border-radius:999px}
+  .meta .chip{margin-top:0}
+  .q .chip{border-radius:10px;line-height:1.35;padding:4px 9px}
+
+  /* search group */
+  .group{border-radius:22px;padding:18px 24px 24px;background:linear-gradient(180deg,rgba(234,241,255,.9),rgba(255,255,255,.75));border:1.5px dashed #93b4f5}
+  .ghead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;font-weight:700;color:#1d4ed8;margin-bottom:16px}
+  .ghead .num{--c:var(--blue);--t:#d6e4ff}
+  .ghead small{font-size:13px;font-weight:500;color:#3b5bab}
+  .sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .stat{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;margin-top:4px}
+  .stat b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .stat span{font-size:13px;color:var(--muted)}
+  .sub{font-size:13px;color:var(--muted);margin-top:2px}
+
+  /* platform */
+  .plat{background:#0f172a;border-radius:20px;color:#e2e8f0;padding:20px 24px;box-shadow:0 18px 40px -20px rgba(15,23,42,.6)}
+  .plat h4{font-size:15px;font-weight:700;color:#fff;display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;line-height:1.4}
+  .plat h4 svg{flex:none;width:20px;height:20px;fill:none;stroke:#93c5fd;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-size:13px;font-weight:500;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+
+  /* dashed connectors with labels */
+  .conn{display:grid;align-items:center;height:76px}
+  .conn.k1{grid-template-columns:1fr auto auto 1fr;column-gap:10px}
+  .conn.k2{grid-template-columns:1fr auto 1fr;column-gap:10px}
+  .conn svg{width:14px;height:76px;overflow:visible}
+  .lbl{font-size:12px;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);padding:4px 10px;border-radius:999px;
+    box-shadow:0 4px 10px -6px rgba(15,23,42,.25);white-space:nowrap}
+  .lbl.l{justify-self:end} .lbl.r{justify-self:start}
+
+  /* solid flow arrows drawn with pseudo-elements */
+  .arrow::before,.arrow::after{content:"";position:absolute;pointer-events:none}
+  .arrow::before{background:var(--wire)}
+  .arrow::after{width:9px;height:9px;border-top:2px solid var(--wire);border-right:2px solid var(--wire);border-radius:1px}
+
+  .c1{grid-area:c1}.c2{grid-area:c2}.c3{grid-area:c3}.c5{grid-area:c5}.c6{grid-area:c6}.c7{grid-area:c7}
+  .k1{grid-area:k1}.k2{grid-area:k2}.f{grid-area:f}.s{grid-area:s}.q{grid-area:q}.p{grid-area:p}
+
+  /* ---------- Desktop: 6-column architecture layout ---------- */
+  @media (min-width:1280px){
+    .diagram{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--g);
+      grid-template-areas:
+        "c1 c2 c3 c5 c6 c7"
+        ".  .  k1 .  .  k2"
+        "f  s  s  s  s  q"
+        "p  p  p  p  p  p"}
+    .f{align-self:center}
+    .q{align-self:start}
+    .p{margin-top:36px}
+    .arrow.right::before{left:calc(100% + 5px);width:calc(var(--g) - 12px);top:calc(50% - 1px);height:2px}
+    .arrow.right::after{left:calc(100% + var(--g) - 15px);top:calc(50% - 5.5px);transform:rotate(45deg)}
+  }
+
+  /* ---------- Tablet & phone: vertical flow ---------- */
+  @media (max-width:1279.98px){
+    .diagram{display:flex;flex-direction:column;gap:var(--g);max-width:760px;margin:0 auto}
+    .arrow::before,.arrow::after{content:none}
+    .c1{order:1}.c2{order:2}.c3{order:3}.k1{order:4}.s{order:5}.f{order:6}
+    .c5{order:7;margin-top:calc(var(--g) * .75)}.c6{order:8}.c7{order:9}.k2{order:10}.q{order:11}.p{order:12;margin-top:calc(var(--g) * .5)}
+    .conn{margin:calc(var(--g) * -1) 0}
+    .arrow.m-down::before,.arrow.m-down::after,.arrow.m-up::before,.arrow.m-up::after{content:""}
+    /* down arrows between stacked cards */
+    .arrow.m-down::before{top:calc(100% + 5px);height:calc(var(--g) - 12px);left:calc(50% - 1px);width:2px}
+    .arrow.m-down::after{top:calc(100% + var(--g) - 15px);left:calc(50% - 5.5px);transform:rotate(135deg)}
+    /* scope filters feed upward into Azure AI Search */
+    .arrow.m-up::before{bottom:calc(100% + 5px);height:calc(var(--g) - 12px);left:calc(50% - 1px);width:2px}
+    .arrow.m-up::after{bottom:calc(100% + var(--g) - 15px);left:calc(50% - 5.5px);transform:rotate(-45deg)}
+  }
+  @media (max-width:720px){
+    :root{--g:28px}
+    .sources{grid-template-columns:1fr;gap:14px}
+    .group{padding:16px}
+  }
+  @media (max-width:420px){
+    .card{padding:16px}
+    .card h3{font-size:17px}
+    .lbl{font-size:11px;padding:3px 8px}
+    .plat{padding:18px 16px}
+    .pill{font-size:12px;padding:6px 11px}
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+ <div class="wrap">
+
+  <header class="hdr">
+    <div class="eyebrow">Diagram A</div>
+    <h1 class="title">Solution architecture: <span>how a question becomes a cited answer</span></h1>
+  </header>
+
+  <main class="diagram">
+
+    <!-- 1 -->
+    <div class="card blue c1 arrow right m-down">
+      <div class="top"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div><div class="num">1</div></div>
+      <h3>Dealer / vendor</h3>
+      <p>web app · Entra ID sign-in<br>role-based access (RBAC)</p>
+    </div>
+    <!-- 2 -->
+    <div class="card orange c2 arrow right m-down">
+      <div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="num">2</div></div>
+      <h3>Scope gate</h3>
+      <p>declines out-of-scope questions up front</p>
+    </div>
+    <!-- 3 -->
+    <div class="card purple c3 arrow right">
+      <div class="top"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5L6.5 16M12 11.5l5.5 4.5"/></svg></div>
+        <div class="meta"><span class="chip">GPT-5.4</span><div class="num">3</div></div></div>
+      <h3>Foundry Agent Service</h3>
+      <p>3 agents: answer · modern · SME</p>
+    </div>
+    <!-- 5 -->
+    <div class="card orange c5 arrow right m-down">
+      <div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg></div><div class="num">5</div></div>
+      <h3>Grounded answer</h3>
+      <p>retrieved content only;<br>'no results' beats a guess</p>
+    </div>
+    <!-- 6 -->
+    <div class="card teal c6 arrow right m-down">
+      <div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10.5v2.5M14 10.5v2.5"/></svg></div><div class="num">6</div></div>
+      <h3>Cited response</h3>
+      <p>inline source citations<br>sanitised (DOMPurify)</p>
+    </div>
+    <!-- 7 -->
+    <div class="card teal c7">
+      <div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 10v11H4V10z"/><path d="M7 10l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 21H7"/></svg></div><div class="num">7</div></div>
+      <h3>Feedback</h3>
+      <p>thumbs up / down<br>stored in Azure SQL</p>
+    </div>
+
+    <!-- Foundry <-> Search -->
+    <div class="conn k1">
+      <span class="lbl l">search tools</span>
+      <svg viewBox="0 0 14 76" aria-hidden="true"><path d="M7 4V70" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 5" fill="none"/><path d="M2 64l5 6 5-6" stroke="#7c3aed" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 14 76" aria-hidden="true"><path d="M7 72V6" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 5" fill="none"/><path d="M2 12l5-6 5 6" stroke="#7c3aed" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="lbl r">top chunks</span>
+    </div>
+
+    <!-- Feedback -> Azure SQL -->
+    <div class="conn k2">
+      <span class="lbl l">quality signal</span>
+      <svg viewBox="0 0 14 76" aria-hidden="true"><path d="M7 4V70" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 5" fill="none"/><path d="M2 64l5 6 5-6" stroke="#0d9488" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <!-- Scope filters -->
+    <div class="card blue f arrow right m-up">
+      <div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg></div></div>
+      <h3>Scope filters</h3>
+      <p>series · brand · region · source<br>saved 1-click presets</p>
+    </div>
+
+    <!-- Step 4: Azure AI Search -->
+    <section class="group s">
+      <div class="ghead"><div class="num">4</div>Step 4 · Azure AI Search <small>— hybrid (vector + keyword) retrieval with semantic reranking</small></div>
+      <div class="sources">
+        <div class="card blue">
+          <div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div></div>
+          <h3>Manuals corpus</h3>
+          <div class="stat"><b>142</b><span>truck series</span></div>
+          <div class="stat"><b>14,695</b><span>PDF manuals</span></div>
+        </div>
+        <div class="card blue">
+          <div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></div></div>
+          <h3>Support tickets</h3>
+          <div class="stat"><b>453,958</b><span>cases</span></div>
+          <div class="sub">resolution history</div>
+        </div>
+        <div class="card blue">
+          <div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></div></div>
+          <h3>KB / FAQ</h3>
+          <div class="stat"><b>5,693</b><span>articles</span></div>
+          <div class="sub">FAQ fast-match</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Azure SQL -->
+    <div class="card teal q">
+      <div class="top"><div class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div></div>
+      <h3>Azure SQL</h3>
+      <p>conversations · preferences<br>feedback · ingestion jobs</p>
+      <span class="chip">Managed Identity, no SQL password</span>
+    </div>
+
+    <!-- Platform -->
+    <section class="plat p">
+      <h4><svg viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></svg>Platform, per environment (1 codebase, 6 environments across the Evoke demo and client tenants)</h4>
+      <div class="pills">
+        <span class="pill">App Service (React 18 + Vite · Python 3.12 FastAPI)</span>
+        <span class="pill">Azure OpenAI</span>
+        <span class="pill">AI Search</span>
+        <span class="pill">Document Intelligence</span>
+        <span class="pill">Key Vault</span>
+        <span class="pill">Application Insights</span>
+        <span class="pill">Azure Pipelines</span>
+      </div>
+    </section>
+
+  </main>
+ </div>
+</div>
+</body>
+</html>
