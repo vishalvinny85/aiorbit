@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 2644" width="390" height="2644" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" role="img" aria-label="Diagram A — Solution architecture: how a question becomes a cited answer">
+<title>Diagram A — Solution architecture: how a question becomes a cited answer</title>
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.10"/><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#0f172a" flood-opacity="0.05"/></filter><filter id="lsh" x="-20%" y="-50%" width="140%" height="220%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.10"/></filter><filter id="psh" x="-5%" y="-30%" width="110%" height="180%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.25"/></filter><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf1ff" stop-opacity="0.9"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.75"/></linearGradient><marker id="aw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ap" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="at" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="16" y="16" width="112.5" height="30" rx="15" fill="url(#eg)"/>
+<text x="30.0" y="36.0" font-size="13" font-weight="700" fill="#fff" text-anchor="start" letter-spacing="1.04">DIAGRAM A</text>
+<text x="16" y="77.8" font-size="20" fill="#0f172a"><tspan font-weight="800">Solution architecture:</tspan> <tspan font-weight="500" fill="#5b6478">how a</tspan></text>
+<text x="16" y="102.8" font-size="20" font-weight="500" fill="#5b6478">question becomes a cited answer</text>
+<clipPath id="k1"><rect x="16.0" y="132.0" width="358.0" height="150.2" rx="18"/></clipPath>
+<rect x="16.0" y="132.0" width="358.0" height="150.2" rx="18" fill="#fff" stroke="#e3e8f0" filter="url(#sh)"/>
+<rect x="16.0" y="132.0" width="358.0" height="4" fill="#2563eb" clip-path="url(#k1)"/>
+<rect x="32.0" y="148.0" width="40" height="40" rx="12" fill="#eaf1ff"/>
+<g transform="translate(41.0,157.0) scale(0.9167)" fill="none" stroke="#2563eb" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></g>
+<circle cx="343.0" cy="168.0" r="19" fill="#eaf1ff"/><circle cx="343.0" cy="168.0" r="15" fill="#2563eb"/>
+<text x="343.0" y="173.0" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+<text x="32.0" y="216.8" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Dealer / vendor</text>
+<text x="32.0" y="241.7" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">web app · Entra ID sign-in</text>
+<text x="32.0" y="261.2" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">role-based access (RBAC)</text>
+<line x1="195.0" y1="287.2" x2="195.0" y2="304.2" stroke="#334155" stroke-width="2" marker-end="url(#aw)"/>
+<clipPath id="k2"><rect x="16.0" y="310.2" width="358.0" height="130.8" rx="18"/></clipPath>
+<rect x="16.0" y="310.2" width="358.0" height="130.8" rx="18" fill="#fff" stroke="#e3e8f0" filter="url(#sh)"/>
+<rect x="16.0" y="310.2" width="358.0" height="4" fill="#f97316" clip-path="url(#k2)"/>
+<rect x="32.0" y="326.2" width="40" height="40" rx="12" fill="#fff1e6"/>
+<g transform="translate(41.0,335.2) scale(0.9167)" fill="none" stroke="#f97316" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></g>
+<circle cx="343.0" cy="346.2" r="19" fill="#fff1e6"/><circle cx="343.0" cy="346.2" r="15" fill="#f97316"/>
+<text x="343.0" y="351.3" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+<text x="32.0" y="395.1" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Scope gate</text>
+<text x="32.0" y="420.0" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">declines out-of-scope questions up front</text>
+<line x1="195.0" y1="446.0" x2="195.0" y2="463.0" stroke="#334155" stroke-width="2" marker-end="url(#aw)"/>
+<clipPath id="k3"><rect x="16.0" y="469.0" width="358.0" height="130.8" rx="18"/></clipPath>
+<rect x="16.0" y="469.0" width="358.0" height="130.8" rx="18" fill="#fff" stroke="#e3e8f0" filter="url(#sh)"/>
+<rect x="16.0" y="469.0" width="358.0" height="4" fill="#7c3aed" clip-path="url(#k3)"/>
+<rect x="32.0" y="485.0" width="40" height="40" rx="12" fill="#f1ebff"/>
+<g transform="translate(41.0,494.0) scale(0.9167)" fill="none" stroke="#7c3aed" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5L6.5 16M12 11.5l5.5 4.5"/></g>
+<circle cx="343.0" cy="505.0" r="19" fill="#f1ebff"/><circle cx="343.0" cy="505.0" r="15" fill="#7c3aed"/>
+<text x="343.0" y="510.0" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+<rect x="254.8" y="495.3" width="63.2" height="19.3" rx="9.7" fill="#f1ebff"/>
+<text x="263.8" y="509.0" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="start">GPT-5.4</text>
+<text x="32.0" y="553.8" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Foundry Agent Service</text>
+<text x="32.0" y="578.7" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">3 agents: answer · modern · SME</text>
+<line x1="183.0" y1="603.8" x2="183.0" y2="671.8" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ap)"/>
+<line x1="207.0" y1="671.8" x2="207.0" y2="603.8" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ap)"/>
+<rect x="78.9" y="626.1" width="87.1" height="23.3" rx="11.7" fill="#fff" stroke="#e3e8f0" filter="url(#lsh)"/>
+<text x="89.9" y="641.8" font-size="11" font-weight="600" fill="#5b6478" text-anchor="start">search tools</text>
+<rect x="224.0" y="626.1" width="81.0" height="23.3" rx="11.7" fill="#fff" stroke="#e3e8f0" filter="url(#lsh)"/>
+<text x="235.0" y="641.8" font-size="11" font-weight="600" fill="#5b6478" text-anchor="start">top chunks</text>
+<rect x="16.0" y="675.8" width="358.0" height="654.5" rx="22" fill="url(#gg)" stroke="#93b4f5" stroke-width="1.5" stroke-dasharray="6 5"/>
+<circle cx="47.0" cy="706.8" r="19" fill="#d6e4ff"/><circle cx="47.0" cy="706.8" r="15" fill="#2563eb"/>
+<text x="47.0" y="711.8" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+<text x="72.0" y="712.1" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="start">Step 4 · Azure AI Search</text>
+<text x="32.0" y="741.3" font-size="13" font-weight="500" fill="#3b5bab" text-anchor="start">— hybrid (vector + keyword) retrieval with semantic</text>
+<text x="32.0" y="758.8" font-size="13" font-weight="500" fill="#3b5bab" text-anchor="start">reranking</text>
+<clipPath id="k4"><rect x="32.0" y="778.9" width="326.0" height="177.7" rx="18"/></clipPath>
+<rect x="32.0" y="778.9" width="326.0" height="177.7" rx="18" fill="#fff" stroke="#e3e8f0" filter="url(#sh)"/>
+<rect x="32.0" y="778.9" width="326.0" height="4" fill="#2563eb" clip-path="url(#k4)"/>
+<rect x="52.0" y="796.9" width="40" height="40" rx="12" fill="#eaf1ff"/>
+<g transform="translate(61.0,805.9) scale(0.9167)" fill="none" stroke="#2563eb" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></g>
+<text x="52.0" y="866.7" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Manuals corpus</text>
+<text x="52.0" y="902.7" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start">142</text>
+<text x="98.9" y="902.7" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">truck series</text>
+<text x="52.0" y="933.3" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start">14,695</text>
+<text x="134.7" y="933.3" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">PDF manuals</text>
+<clipPath id="k5"><rect x="32.0" y="970.6" width="326.0" height="164.8" rx="18"/></clipPath>
+<rect x="32.0" y="970.6" width="326.0" height="164.8" rx="18" fill="#fff" stroke="#e3e8f0" filter="url(#sh)"/>
+<rect x="32.0" y="970.6" width="326.0" height="4" fill="#2563eb" clip-path="url(#k5)"/>
+<rect x="52.0" y="988.6" width="40" height="40" rx="12" fill="#eaf1ff"/>
+<g transform="translate(61.0,997.6) scale(0.9167)" fill="none" stroke="#2563eb" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/></g>
+<text x="52.0" y="1058.4" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Support tickets</text>
+<text x="52.0" y="1094.4" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start">453,958</text>
+<text x="154.4" y="1094.4" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">cases</text>
+<text x="52.0" y="1114.3" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">resolution history</text>
+<clipPath id="k6"><rect x="32.0" y="1149.4" width="326.0" height="164.8" rx="18"/></clipPath>
+<rect x="32.0" y="1149.4" width="326.0" height="164.8" rx="18" fill="#fff" stroke="#e3e8f0" filter="url(#sh)"/>
+<rect x="32.0" y="1149.4" width="326.0" height="4" fill="#2563eb" clip-path="url(#k6)"/>
+<rect x="52.0" y="1167.4" width="40" height="40" rx="12" fill="#eaf1ff"/>
+<g transform="translate(61.0,1176.4) scale(0.9167)" fill="none" stroke="#2563eb" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></g>
+<text x="52.0" y="1237.3" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">KB / FAQ</text>
+<text x="52.0" y="1273.3" font-size="22" font-weight="800" fill="#0f172a" text-anchor="start">5,693</text>
+<text x="124.5" y="1273.3" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">articles</text>
+<text x="52.0" y="1293.2" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">FAQ fast-match</text>
+<line x1="195.0" y1="1352.3" x2="195.0" y2="1335.3" stroke="#334155" stroke-width="2" marker-end="url(#aw)"/>
+<clipPath id="k7"><rect x="16.0" y="1358.3" width="358.0" height="150.2" rx="18"/></clipPath>
+<rect x="16.0" y="1358.3" width="358.0" height="150.2" rx="18" fill="#fff" stroke="#e3e8f0" filter="url(#sh)"/>
+<rect x="16.0" y="1358.3" width="358.0" height="4" fill="#2563eb" clip-path="url(#k7)"/>
+<rect x="32.0" y="1374.3" width="40" height="40" rx="12" fill="#eaf1ff"/>
+<g transform="translate(41.0,1383.3) scale(0.9167)" fill="none" stroke="#2563eb" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></g>
+<text x="32.0" y="1443.1" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Scope filters</text>
+<text x="32.0" y="1468.0" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">series · brand · region · source</text>
+<text x="32.0" y="1487.5" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">saved 1-click presets</text>
+<clipPath id="k8"><rect x="16.0" y="1557.5" width="358.0" height="150.2" rx="18"/></clipPath>
+<rect x="16.0" y="1557.5" width="358.0" height="150.2" rx="18" fill="#fff" stroke="#e3e8f0" filter="url(#sh)"/>
+<rect x="16.0" y="1557.5" width="358.0" height="4" fill="#f97316" clip-path="url(#k8)"/>
+<rect x="32.0" y="1573.5" width="40" height="40" rx="12" fill="#fff1e6"/>
+<g transform="translate(41.0,1582.5) scale(0.9167)" fill="none" stroke="#f97316" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></g>
+<circle cx="343.0" cy="1593.5" r="19" fill="#fff1e6"/><circle cx="343.0" cy="1593.5" r="15" fill="#f97316"/>
+<text x="343.0" y="1598.6" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">5</text>
+<text x="32.0" y="1642.4" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Grounded answer</text>
+<text x="32.0" y="1667.3" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">retrieved content only;</text>
+<text x="32.0" y="1686.8" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">&#x27;no results&#x27; beats a guess</text>
+<line x1="195.0" y1="1712.8" x2="195.0" y2="1729.8" stroke="#334155" stroke-width="2" marker-end="url(#aw)"/>
+<clipPath id="k9"><rect x="16.0" y="1735.8" width="358.0" height="150.2" rx="18"/></clipPath>
+<rect x="16.0" y="1735.8" width="358.0" height="150.2" rx="18" fill="#fff" stroke="#e3e8f0" filter="url(#sh)"/>
+<rect x="16.0" y="1735.8" width="358.0" height="4" fill="#0d9488" clip-path="url(#k9)"/>
+<rect x="32.0" y="1751.8" width="40" height="40" rx="12" fill="#e3f6f3"/>
+<g transform="translate(41.0,1760.8) scale(0.9167)" fill="none" stroke="#0d9488" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10.5v2.5M14 10.5v2.5"/></g>
+<circle cx="343.0" cy="1771.8" r="19" fill="#e3f6f3"/><circle cx="343.0" cy="1771.8" r="15" fill="#0d9488"/>
+<text x="343.0" y="1776.8" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">6</text>
+<text x="32.0" y="1820.6" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Cited response</text>
+<text x="32.0" y="1845.5" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">inline source citations</text>
+<text x="32.0" y="1865.0" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">sanitised (DOMPurify)</text>
+<line x1="195.0" y1="1891.0" x2="195.0" y2="1908.0" stroke="#334155" stroke-width="2" marker-end="url(#aw)"/>
+<clipPath id="k10"><rect x="16.0" y="1914.0" width="358.0" height="150.2" rx="18"/></clipPath>
+<rect x="16.0" y="1914.0" width="358.0" height="150.2" rx="18" fill="#fff" stroke="#e3e8f0" filter="url(#sh)"/>
+<rect x="16.0" y="1914.0" width="358.0" height="4" fill="#0d9488" clip-path="url(#k10)"/>
+<rect x="32.0" y="1930.0" width="40" height="40" rx="12" fill="#e3f6f3"/>
+<g transform="translate(41.0,1939.0) scale(0.9167)" fill="none" stroke="#0d9488" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H4V10z"/><path d="M7 10l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 21H7"/></g>
+<circle cx="343.0" cy="1950.0" r="19" fill="#e3f6f3"/><circle cx="343.0" cy="1950.0" r="15" fill="#0d9488"/>
+<text x="343.0" y="1955.1" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">7</text>
+<text x="32.0" y="1998.9" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Feedback</text>
+<text x="32.0" y="2023.8" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">thumbs up / down</text>
+<text x="32.0" y="2043.3" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">stored in Azure SQL</text>
+<line x1="195.0" y1="2068.3" x2="195.0" y2="2136.3" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#at)"/>
+<rect x="85.2" y="2090.6" width="92.8" height="23.3" rx="11.7" fill="#fff" stroke="#e3e8f0" filter="url(#lsh)"/>
+<text x="96.2" y="2106.3" font-size="11" font-weight="600" fill="#5b6478" text-anchor="start">quality signal</text>
+<clipPath id="k11"><rect x="16.0" y="2140.3" width="358.0" height="177.8" rx="18"/></clipPath>
+<rect x="16.0" y="2140.3" width="358.0" height="177.8" rx="18" fill="#fff" stroke="#e3e8f0" filter="url(#sh)"/>
+<rect x="16.0" y="2140.3" width="358.0" height="4" fill="#0d9488" clip-path="url(#k11)"/>
+<rect x="32.0" y="2156.3" width="40" height="40" rx="12" fill="#e3f6f3"/>
+<g transform="translate(41.0,2165.3) scale(0.9167)" fill="none" stroke="#0d9488" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+<text x="32.0" y="2225.1" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Azure SQL</text>
+<text x="32.0" y="2250.0" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">conversations · preferences</text>
+<text x="32.0" y="2269.5" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">feedback · ingestion jobs</text>
+<rect x="32.0" y="2282.5" width="211.4" height="19.3" rx="9.7" fill="#e3f6f3"/>
+<text x="41.0" y="2296.2" font-size="11" font-weight="700" fill="#0d9488" text-anchor="start">Managed Identity, no SQL password</text>
+<rect x="16.0" y="2356.0" width="358.0" height="259.9" rx="20" fill="#0f172a" filter="url(#psh)"/>
+<g transform="translate(32.0,2376.5) scale(0.8333)" fill="none" stroke="#93c5fd" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></g>
+<text x="62.0" y="2392.0" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">Platform, per environment (1 codebase,</text>
+<text x="62.0" y="2413.0" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">6 environments across the Evoke demo</text>
+<text x="62.0" y="2434.0" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">and client tenants)</text>
+<rect x="32.0" y="2453.0" width="340.5" height="29.7" rx="14.9" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+<text x="45.0" y="2472.7" font-size="13" font-weight="500" fill="#e2e8f0" text-anchor="start">App Service (React 18 + Vite · Python 3.12 FastAPI)</text>
+<rect x="32.0" y="2490.8" width="112.4" height="29.7" rx="14.9" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+<text x="45.0" y="2510.4" font-size="13" font-weight="500" fill="#e2e8f0" text-anchor="start">Azure OpenAI</text>
+<rect x="152.4" y="2490.8" width="85.9" height="29.7" rx="14.9" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+<text x="165.4" y="2510.4" font-size="13" font-weight="500" fill="#e2e8f0" text-anchor="start">AI Search</text>
+<rect x="32.0" y="2528.5" width="165.2" height="29.7" rx="14.9" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+<text x="45.0" y="2548.1" font-size="13" font-weight="500" fill="#e2e8f0" text-anchor="start">Document Intelligence</text>
+<rect x="205.2" y="2528.5" width="84.4" height="29.7" rx="14.9" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+<text x="218.2" y="2548.1" font-size="13" font-weight="500" fill="#e2e8f0" text-anchor="start">Key Vault</text>
+<rect x="32.0" y="2566.2" width="148.5" height="29.7" rx="14.9" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+<text x="45.0" y="2585.8" font-size="13" font-weight="500" fill="#e2e8f0" text-anchor="start">Application Insights</text>
+<rect x="188.5" y="2566.2" width="122.5" height="29.7" rx="14.9" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+<text x="201.5" y="2585.8" font-size="13" font-weight="500" fill="#e2e8f0" text-anchor="start">Azure Pipelines</text>
+</svg>
